@@ -1,0 +1,92 @@
+step agent  pos      hp  res    state     sees          decision                                       action
+9    John   ( 4,10) 100  82     TRAVEL    T-800         danger=0.0 (4, 10):1 (3, 11):1 (3, 10):0.24    move
+9    T-800  ( 3,10) 200  41     FOLLOW    John          stay next to John                              move
+9    T-1000 ( 7,15) 250  direct PURSUE                  direct target=(0, 4) goal=(0, 4) stuck=0       move
+10   John   ( 4,11) 100  80     TRAVEL    T-800         danger=0.0 (5, 10):1 (4, 11):1 (4, 10):0.27    move
+10   T-800  ( 4,10) 200  40     FOLLOW    John          stay next to John                              move
+10   T-1000 ( 6,15) 250  direct PURSUE    John|T-800    direct target=(4, 10) goal=(4, 10) stuck=0     move
+10   T-1000 ( 5,15) 250  direct PURSUE    John|T-800    direct target=(4, 11) goal=(4, 11) stuck=0     move
+11   John   ( 4,12) 100  78     FLEE      T-1000|T-800  danger=0.5 (5, 11):1.15 (4, 12):1.15 (4, 11):0 move
+11   T-800  ( 4,11) 200  39     INTERCEPT John|T-1000   cut path at (4, 13) threat=0.73                move
+11   T-1000 ( 5,14) 250  direct PURSUE    John|T-800    direct target=(4, 11) goal=(4, 11) stuck=0     move
+12   John   ( 4,12) 100  82     FLEE      T-1000|T-800  danger=0.7 (4, 12):-0.25 (5, 12):-0.79 (3, 12) rest
+12   T-800  ( 5,11) 200  38     INTERCEPT John|T-1000   cut path at (4, 13) threat=0.80                move
+12   T-1000 ( 4,14) 250  direct PURSUE    John|T-800    direct target=(4, 12) goal=(4, 12) stuck=0     move
+12   T-1000 ( 4,13) 250  direct PURSUE    John|T-800    direct target=(4, 12) goal=(4, 12) stuck=0     move
+13   John   ( 5,12) 100  80     FLEE      T-1000|T-800  danger=0.9 (5, 12):-0.73 (4, 11):-2.73 (3, 12) move
+13   T-800  ( 4,11) 200  37     GUARD     John|T-1000   no intercept point threat=0.87                 move
+13   T-1000 ( 4,12) 250  direct PURSUE    John|T-800    direct target=(4, 12) goal=(4, 12) stuck=0     move
+14   John   ( 6,12) 100  78     FLEE      T-1000|T-800  danger=0.9 (6, 12):-1 (5, 13):-1 (5, 11):-2.73 move
+14   T-800  ( 4,11) 200  33     ENGAGE    John|T-1000   T-1000 adjacent, hp=200                        attack
+14   T-1000 ( 4,12) 230  direct FIGHT     John|T-800    T-800 blocking, strategy=direct                attack
+15   John   ( 6,13) 100  76     FLEE      T-1000|T-800  danger=0.8 (7, 12):0.5 (6, 13):0.5 (6, 11):-1. move
+15   T-800  ( 4,11) 185  29     ENGAGE    John|T-1000   T-1000 adjacent, hp=185                        attack
+15   T-1000 ( 4,12) 213  direct FIGHT     John|T-800    T-800 blocking, strategy=direct                attack
+16   John   ( 7,13) 100  74     FLEE      T-1000|T-800  danger=0.7 (7, 13):1 (6, 14):1 (6, 13):-0.45   move
+16   T-800  ( 4,11) 170  25     ENGAGE    John|T-1000   T-1000 adjacent, hp=170                        attack
+16   T-1000 ( 4,12) 196  direct FIGHT     John|T-800    T-800 blocking, strategy=direct                wait
+17   John   ( 7,14) 100  72     FLEE      T-1000|T-800  danger=0.6 (7, 14):1 (7, 13):0.05 (8, 13):-1   move
+17   T-800  ( 4,11) 170  21     ENGAGE    John|T-1000   T-1000 adjacent, hp=170                        attack
+17   T-1000 ( 4,12) 179  direct FIGHT     John|T-800    T-800 blocking, strategy=direct                attack
+18   John   ( 7,15) 100  70     FLEE      T-1000|T-800  danger=0.5 (7, 15):1 (7, 14):0.06 (6, 14):-1   move
+18   T-800  ( 4,11) 155  17     ENGAGE    John|T-1000   T-1000 adjacent, hp=155                        attack
+18   T-1000 ( 4,12) 162  direct FIGHT     John|T-800    T-800 blocking, strategy=direct                attack
+19   John   ( 7,16) 100  68     FLEE      T-1000|T-800  danger=0.4 (8, 15):1 (7, 16):1 (7, 15):0.06    move
+19   T-800  ( 4,11) 140  13     ENGAGE    John|T-1000   T-1000 adjacent, hp=140                        attack
+19   T-1000 ( 4,12) 145  direct FIGHT     John|T-800    T-800 blocking, strategy=direct                attack
+20   John   ( 7,17) 100  66     FLEE      T-1000        danger=0.3 (7, 17):1 (7, 16):0.06 (8, 16):-1   move
+20   T-800  ( 4,11) 125  9      ENGAGE    John|T-1000   T-1000 adjacent, hp=125                        attack
+20   T-1000 ( 4,12) 128  direct FIGHT     John|T-800    T-800 blocking, strategy=direct                attack
+21   John   ( 8,17) 100  64     TRAVEL                  danger=0.2 (8, 17):1 (7, 18):1 (7, 17):0.07    move
+21   T-800  ( 4,11) 110  5      ENGAGE    T-1000        T-1000 adjacent, hp=110                        attack
+21   T-1000 ( 4,12) 111  direct FIGHT     John|T-800    T-800 blocking, strategy=direct                wait
+22   John   ( 8,18) 100  62     TRAVEL                  danger=0.1 (8, 18):1 (8, 17):0.54 (9, 17):-1   move
+22   T-800  ( 4,11) 110  1      ENGAGE    T-1000        T-1000 adjacent, hp=110                        attack
+22   T-1000 ( 4,12)  94  direct FIGHT     John|T-800    T-800 blocking, strategy=direct                wait
+23   John   ( 8,19) 100  60     TRAVEL                  danger=0.0 (9, 18):1 (8, 19):1 (8, 18):0.57    move
+23   T-800  ( 4,11) 110  0      ENGAGE    T-1000        T-1000 adjacent, hp=110                        attack
+23   T-1000 ( 4,12)  77  direct FIGHT     T-800         T-800 blocking, strategy=direct                attack
+24   John   ( 9,19) 100  58     TRAVEL                  danger=0.0 (9, 19):1 (8, 19):0.6 (7, 19):-1    move
+24   T-800  ( 4,11)  95  1      DEPLETED  T-1000        no energy                                      rest
+24   T-1000 ( 4,12)  80  direct FIGHT     T-800         T-800 blocking, strategy=direct                attack
+25   John   ( 9,20) 100  56     TRAVEL                  danger=0.0 (9, 20):1 (9, 19):0.63 (10, 19):-1  move
+25   T-800  ( 4,11)  80  0      ENGAGE    T-1000        T-1000 adjacent, hp=80                         attack
+25   T-1000 ( 4,12)  63  direct FIGHT     T-800         T-800 blocking, strategy=direct                attack
+26   John   ( 9,21) 100  54     TRAVEL                  danger=0.0 (9, 21):1 (9, 20):0.66 (10, 20):-1  move
+26   T-800  ( 4,11)  65  1      DEPLETED  T-1000        no energy                                      rest
+26   T-1000 ( 4,12)  66  direct FIGHT     T-800         T-800 blocking, strategy=direct                attack
+27   John   ( 9,22) 100  52     TRAVEL                  danger=0.0 (9, 22):1 (9, 21):0.69 (10, 21):-1  move
+27   T-800  ( 4,11)  50  0      ENGAGE    T-1000        T-1000 adjacent, hp=50                         attack
+27   T-1000 ( 5,12)  49  direct RETREAT   T-800         hp=49 regenerate away from T-800               move
+28   John   (10,22) 100  50     TRAVEL                  danger=0.0 (10, 22):1 (9, 22):0.72 (8, 22):-1  move
+28   T-800  ( 4,11)  50  1      DEPLETED  T-1000        no energy                                      rest
+28   T-1000 ( 6,12)  52  direct RETREAT   T-800         hp=52 regenerate away from T-800               move
+28   T-1000 ( 7,12)  52  direct RETREAT   T-800         hp=52 regenerate away from T-800               move
+29   John   (11,22) 100  48     TRAVEL                  danger=0.0 (11, 22):1 (10, 22):0.75 (9, 22):-1 move
+29   T-800  ( 4,12)  50  0      RECHARGE  T-1000        energy=1 go to (4, 13)                         move
+29   T-1000 ( 8,12)  55  direct RETREAT   T-800         hp=55 regenerate away from T-800               move
+30   John   (12,22) 100  46     TRAVEL                  danger=0.0 (12, 22):1 (11, 22):0.78 (10, 22):- move
+30   T-800  ( 4,12)  50  1      DEPLETED  T-1000        no energy                                      rest
+30   T-1000 ( 9,12)  58  direct RETREAT   T-800         hp=58 regenerate away from T-800               move
+30   T-1000 (10,12)  58  direct RETREAT   T-800         hp=58 regenerate away from T-800               move
+31   John   (13,22) 100  44     TRAVEL                  danger=0.0 (13, 22):1 (12, 22):0.81 (11, 22):- move
+31   T-800  ( 4,13)  50  0      RECHARGE  T-1000        energy=1 go to (4, 13)                         move
+31   T-1000 (11,12)  61  direct RETREAT   T-800         hp=61 regenerate away from T-800               move
+32   John   (14,22) 100  42     TRAVEL                  danger=0.0 (14, 22):1 (13, 22):0.84 (12, 22):- move
+32   T-800  ( 4,13)  50  15     DEPLETED  T-1000        no energy                                      rest
+32   T-1000 (12,12)  64  direct RETREAT   T-800         hp=64 regenerate away from T-800               move
+32   T-1000 (13,12)  64  direct RETREAT   T-800         hp=64 regenerate away from T-800               move
+33   John   (15,22) 100  40     TRAVEL                  danger=0.0 (15, 22):1 (14, 22):0.87 (13, 22):- move
+33   T-800  ( 4,13)  50  30     RECHARGE                energy=15 go to (4, 13)                        rest
+33   T-1000 (14,12)  67  direct RETREAT                 hp=67 regenerate away from T-800               move
+34   John   (16,22) 100  38     TRAVEL                  danger=0.0 (16, 22):1 (15, 22):0.9 (14, 22):-1 move
+34   T-800  ( 4,13)  50  45     RECHARGE                energy=30 go to (4, 13)                        rest
+34   T-1000 (15,12)  70  direct RETREAT                 hp=70 regenerate away from T-800               move
+34   T-1000 (16,12)  70  direct RETREAT                 hp=70 regenerate away from T-800               move
+35   John   (17,22) 100  36     TRAVEL                  danger=0.0 (17, 22):1 (16, 22):0.93 (15, 22):- move
+35   T-800  ( 4,13)  50  50     RECHARGE                energy=45 go to (4, 13)                        rest
+35   T-1000 (17,12)  73  direct RETREAT                 hp=73 regenerate away from T-800               move
+36   John   (17,23) 100  34     TRAVEL                  danger=0.0 (18, 22):1 (17, 23):1 (17, 22):0.96 move
+36   T-800  ( 5,13)  50  49     FOLLOW                  stay next to John                              move
+36   T-1000 (18,12)  76  direct RETREAT                 hp=76 regenerate away from T-800               move
+36   T-1000 (19,12)  76  direct RETREAT                 hp=76 regenerate away from T-800               move
